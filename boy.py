@@ -115,7 +115,7 @@ class Run:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir * 5
+        self.boy.x += self.boy.dir * RUN_SPEED_PPS *game_framework.frame_time
 
     def draw(self):
         if self.boy.face_dir == 1: # right
@@ -131,7 +131,7 @@ class Run:
 
 class Boy:
     def __init__(self):
-
+        self.font = load_font('ENCR10B.TTF', 16)
         self.item = None
 
         self.x, self.y = 400, 90
@@ -164,7 +164,7 @@ class Boy:
 
     def draw(self):
         self.state_machine.draw()
-
+        self.font.draw(self.x - 60, self.y + 50, f'(Time: {get_time():.2f})', (255, 255, 0))
 
     def fire_ball(self):
         ball = Ball(self.x, self.y, self.face_dir * 10)
