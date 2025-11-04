@@ -8,7 +8,7 @@ PIXEL_PER_METER_X = (146.0 / 1.5)
 PIXEL_PER_METER_Y = (118.0 / 1.5)
 
 # 새의 속도
-BIRD_RUN_SPEED_KMPH = 40.0 # Km / Hour
+BIRD_RUN_SPEED_KMPH = 20.0 # Km / Hour
 BIRD_RUN_SPEED_MPM = (BIRD_RUN_SPEED_KMPH * 1000.0 / 60.0)
 BIRD_RUN_SPEED_MPS = (BIRD_RUN_SPEED_MPM / 60.0)
 BIRD_RUN_SPEED_PPS_X = (BIRD_RUN_SPEED_MPS * PIXEL_PER_METER_X)
@@ -22,7 +22,6 @@ BIRD_FRAMES_PER_ACTION_1 = 6    # 나머지 행동에서의 프레임 수
 class Bird:
     def __init__(self,x,y):
         self.x, self.y = x,y
-        self.frame = 0
         self.dir = 1
         self.frameX = 0
         self.frameY = 0
@@ -33,28 +32,31 @@ class Bird:
 
     def update(self):
         self. x += BIRD_RUN_SPEED_PPS_X * game_framework.frame_time * self.dir
-        if(self.frameY==0):
-            self.frameX = (self.frameX + BIRD_FRAMES_PER_ACTION_0 * BIRD_ACTION_PER_TIME * game_framework.frame_time) % 5
-            if(self.frameX>4):
-                self.frameY +=1
-                self.frmaeX =0
-            elif(self.frameY>0):
-                self.frmaeX = (self.frameX + BIRD_FRAMES_PER_ACTION_0 + BIRD_ACTION_PER_TIME *game_framework.frame_time)%6
-                if(self.frameX>5):
-                    self.frameY =0
-                    self.frameX =0
-                    if(self.frmaeY>=3):
-                        self.frameY =0
-                        self.frameX=0
-            if (self.x>=1600 - (PIXEL_PER_METER_X/4)):
-                self.dir=-1
-            elif(self.x <= (PIXEL_PER_METER_X/4)):
-                self.dir = 1
+        if(self.frameY == 0):
+            self.frameX = (self.frameX + BIRD_FRAMES_PER_ACTION_0 + BIRD_ACTION_PER_TIME * game_framework.frame_time) % 5
+            if(self.frameX > 4):
+                self.frameY += 1
+                self.frameX = 0
+        elif(self.frameY > 0):
+            self.frameX = (self.frameX + BIRD_FRAMES_PER_ACTION_1 + BIRD_ACTION_PER_TIME * game_framework.frame_time) % 6
+            if(self.frameX > 5):
+                self.frameY += 1
+                self.frameX = 0
+                if(self.frameY >= 3):
+                    self.frameY = 0
+                    self.frameX = 0
+
+        if(self.x >= 1600 - (PIXEL_PER_METER_X / 4)):
+            self.dir = -1
+        elif(self.x <= (PIXEL_PER_METER_X / 4)):
+            self.dir = 1
 
 
 
     def draw(self):
-        self.state_machine.draw()
-        self.font.draw(self.x - 60, self.y + 50, f'(Time: {get_time():.2f})', (255, 255, 0))
+       if(self.dir==1):
+              self.image.clip_composite_draw(int(self.frameX) * int(183), self.frameY * int(168), int(183), int(168), 0, '', self.x, self.y, PIXEL_PER_METER_X, PIXEL_PER_METER_Y)
+       elif(self.dir==-1):
+              self.image.clip_composite_draw(int(self.frameX) * int(183), self.frameY * int(168), int(183), int(168), 0, 'h', self.x, self.y, PIXEL_PER_METER_X, PIXEL_PER_METER_Y)
 
 
