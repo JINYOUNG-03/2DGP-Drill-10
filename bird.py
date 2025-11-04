@@ -3,7 +3,7 @@ from pico2d import load_image, get_time
 import game_world
 import game_framework
 
-# 새의 크기
+# 새의 크기 1m/1m
 PIXEL_PER_METER_X = (146.0 / 1.5)  #97.3 pixel 1.5m
 PIXEL_PER_METER_Y = (118.0 / 1.5)  #78.6 pixel 1.5m
 
