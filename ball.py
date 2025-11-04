@@ -1,6 +1,7 @@
 from pico2d import *
 import game_world
 import game_framework
+PIXEL_PER_METER = (1.0/0.03) # 1 pixel 3 cm
 
 class Ball:
     image = None
@@ -14,7 +15,7 @@ class Ball:
         self.image.draw(self.x, self.y)
 
     def update(self):
-        self.x += self.velocity
+        self.x += self.velocity*game_framework.frame_time * PIXEL_PER_METER
 
         if self.x < 25 or self.x > 1600 - 25:
             game_world.remove_object(self)
