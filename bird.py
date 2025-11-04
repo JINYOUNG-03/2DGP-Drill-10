@@ -1,0 +1,41 @@
+from pico2d import load_image, get_time
+
+import game_world
+import game_framework
+
+# 새의 크기
+PIXEL_PER_METER_X = (146.0 / 1.5)
+PIXEL_PER_METER_Y = (118.0 / 1.5)
+
+# 새의 속도
+BIRD_RUN_SPEED_KMPH = 40.0 # Km / Hour
+BIRD_RUN_SPEED_MPM = (BIRD_RUN_SPEED_KMPH * 1000.0 / 60.0)
+BIRD_RUN_SPEED_MPS = (BIRD_RUN_SPEED_MPM / 60.0)
+BIRD_RUN_SPEED_PPS_X = (BIRD_RUN_SPEED_MPS * PIXEL_PER_METER_X)
+
+# 새의 날개짓 속도
+BIRD_TIME_PER_ACTION = 0.2
+BIRD_ACTION_PER_TIME = 1.0 / BIRD_TIME_PER_ACTION
+BIRD_FRAMES_PER_ACTION_0 = 5    # 첫 번째 행동 (frameY == 0) 에서의 프레임 수
+BIRD_FRAMES_PER_ACTION_1 = 6    # 나머지 행동에서의 프레임 수
+
+class Bird:
+    def __init__(self,x,y):
+        self.x, self.y = x,y
+        self.frame = 0
+        self.dir = 1
+        self.frameX = 0
+        self.frameY = 0
+        self.image = load_image('bird_animation.png')
+
+
+
+
+
+
+
+    def draw(self):
+        self.state_machine.draw()
+        self.font.draw(self.x - 60, self.y + 50, f'(Time: {get_time():.2f})', (255, 255, 0))
+
+
