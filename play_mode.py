@@ -1,9 +1,9 @@
 from pico2d import *
-
+import random
 from boy import Boy
 from grass import Grass
 import game_world
-
+from bird import Bird
 import game_framework
 
 
@@ -31,6 +31,10 @@ def init():
 
     boy = Boy()
     game_world.add_object(boy, 1)
+
+    for i in range(10):
+        bird=  Bird(x=random.randint(50,1500), y= random.randint(300,550))
+        game_world.add_object(bird,1)
 
 def update():
     game_world.update()
