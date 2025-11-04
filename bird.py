@@ -4,16 +4,16 @@ import game_world
 import game_framework
 
 # 새의 크기
-PIXEL_PER_METER_X = (146.0 / 1.5)
-PIXEL_PER_METER_Y = (118.0 / 1.5)
+PIXEL_PER_METER_X = (146.0 / 1.5)  #97.3 pixel 1.5m
+PIXEL_PER_METER_Y = (118.0 / 1.5)  #78.6 pixel 1.5m
 
-# 새의 속도
+# 새의 이동 속도: 20.00 km/h = 5.5556 m/s
 BIRD_RUN_SPEED_KMPH = 20.0 # Km / Hour
 BIRD_RUN_SPEED_MPM = (BIRD_RUN_SPEED_KMPH * 1000.0 / 60.0)
 BIRD_RUN_SPEED_MPS = (BIRD_RUN_SPEED_MPM / 60.0)
 BIRD_RUN_SPEED_PPS_X = (BIRD_RUN_SPEED_MPS * PIXEL_PER_METER_X)
 
-# 새의 날개짓 속도
+# 새의 날개짓 속도 : 30fps
 BIRD_TIME_PER_ACTION = 0.2
 BIRD_ACTION_PER_TIME = 1.0 / BIRD_TIME_PER_ACTION
 BIRD_FRAMES_PER_ACTION_0 = 5    # 첫 번째 행동 (frameY == 0) 에서의 프레임 수
